@@ -1,0 +1,784 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Indian Used Bike Price Prediction - ML Project</title>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.24.1/themes/prism-tomorrow.min.css" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        header {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            padding: 2rem 0;
+            text-align: center;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        .hero-title {
+            font-size: 3rem;
+            font-weight: 700;
+            color: #2c3e50;
+            margin-bottom: 0.5rem;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .hero-subtitle {
+            font-size: 1.2rem;
+            color: #666;
+            margin-bottom: 1rem;
+        }
+
+        .hero-stats {
+            display: flex;
+            justify-content: center;
+            gap: 2rem;
+            margin-top: 1rem;
+        }
+
+        .stat-box {
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: white;
+            padding: 1rem 1.5rem;
+            border-radius: 10px;
+            text-align: center;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+        }
+
+        .stat-number {
+            font-size: 2rem;
+            font-weight: bold;
+            display: block;
+        }
+
+        .stat-label {
+            font-size: 0.9rem;
+            opacity: 0.9;
+        }
+
+        main {
+            background: white;
+            margin: 2rem 0;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+        }
+
+        .section {
+            padding: 3rem 2rem;
+            border-bottom: 1px solid #eee;
+        }
+
+        .section:last-child {
+            border-bottom: none;
+        }
+
+        .section-title {
+            font-size: 2rem;
+            color: #2c3e50;
+            margin-bottom: 1.5rem;
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .section-title i {
+            color: #667eea;
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+
+        .card {
+            background: #f8f9fa;
+            padding: 2rem;
+            border-radius: 10px;
+            border-left: 4px solid #667eea;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+        }
+
+        .card-title {
+            font-size: 1.3rem;
+            color: #2c3e50;
+            margin-bottom: 1rem;
+            font-weight: 600;
+        }
+
+        .model-results {
+            background: #f8f9fa;
+            padding: 2rem;
+            border-radius: 10px;
+            margin: 1rem 0;
+        }
+
+        .model-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1rem;
+            margin-top: 1rem;
+        }
+
+        .model-card {
+            background: white;
+            padding: 1.5rem;
+            border-radius: 8px;
+            border: 1px solid #ddd;
+            transition: all 0.3s ease;
+        }
+
+        .model-card:hover {
+            border-color: #667eea;
+            box-shadow: 0 4px 12px rgba(102, 126, 234, 0.15);
+        }
+
+        .model-name {
+            font-weight: 600;
+            color: #2c3e50;
+            margin-bottom: 0.5rem;
+        }
+
+        .model-score {
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: #667eea;
+        }
+
+        .best-model {
+            border: 2px solid #28a745;
+            background: linear-gradient(135deg, #28a745, #20c997);
+            color: white;
+        }
+
+        .best-model .model-name,
+        .best-model .model-score {
+            color: white;
+        }
+
+        .feature-list {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1rem;
+            margin-top: 1rem;
+        }
+
+        .feature-item {
+            background: #667eea;
+            color: white;
+            padding: 1rem;
+            border-radius: 8px;
+            text-align: center;
+            font-weight: 500;
+        }
+
+        .prediction-demo {
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: white;
+            padding: 2rem;
+            border-radius: 10px;
+            margin: 1rem 0;
+        }
+
+        .demo-title {
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+            text-align: center;
+        }
+
+        .demo-examples {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 1.5rem;
+            margin-top: 1.5rem;
+        }
+
+        .demo-card {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            padding: 1.5rem;
+            border-radius: 10px;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+
+        .demo-bike {
+            font-size: 1.2rem;
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+        }
+
+        .demo-specs {
+            margin-bottom: 1rem;
+            opacity: 0.9;
+        }
+
+        .demo-price {
+            font-size: 1.5rem;
+            font-weight: bold;
+            text-align: center;
+            background: rgba(255, 255, 255, 0.2);
+            padding: 0.5rem;
+            border-radius: 5px;
+        }
+
+        .tech-stack {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1rem;
+            margin-top: 1rem;
+        }
+
+        .tech-item {
+            background: #667eea;
+            color: white;
+            padding: 0.5rem 1rem;
+            border-radius: 20px;
+            font-size: 0.9rem;
+            font-weight: 500;
+        }
+
+        .insights-list {
+            list-style: none;
+            margin-top: 1rem;
+        }
+
+        .insights-list li {
+            margin-bottom: 1rem;
+            padding-left: 2rem;
+            position: relative;
+        }
+
+        .insights-list li::before {
+            content: "✓";
+            position: absolute;
+            left: 0;
+            color: #28a745;
+            font-weight: bold;
+            font-size: 1.2rem;
+        }
+
+        .footer {
+            background: #2c3e50;
+            color: white;
+            text-align: center;
+            padding: 2rem 0;
+        }
+
+        .github-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            background: #667eea;
+            color: white;
+            padding: 1rem 2rem;
+            border-radius: 25px;
+            text-decoration: none;
+            margin-top: 1rem;
+            transition: background 0.3s ease;
+        }
+
+        .github-link:hover {
+            background: #5a6fd8;
+        }
+
+        @media (max-width: 768px) {
+            .hero-title {
+                font-size: 2rem;
+            }
+
+            .hero-stats {
+                flex-direction: column;
+                align-items: center;
+            }
+
+            .section {
+                padding: 2rem 1rem;
+            }
+
+            .grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .accuracy-bar {
+            background: #e9ecef;
+            height: 10px;
+            border-radius: 5px;
+            overflow: hidden;
+            margin-top: 0.5rem;
+        }
+
+        .accuracy-fill {
+            height: 100%;
+            background: linear-gradient(90deg, #28a745, #20c997);
+            border-radius: 5px;
+            transition: width 2s ease;
+        }
+
+        .code-snippet {
+            background: #2d3748;
+            color: #e2e8f0;
+            padding: 1rem;
+            border-radius: 8px;
+            font-family: 'Courier New', monospace;
+            font-size: 0.9rem;
+            overflow-x: auto;
+            margin: 1rem 0;
+        }
+
+        .methodology-steps {
+            counter-reset: step-counter;
+        }
+
+        .methodology-step {
+            counter-increment: step-counter;
+            background: #f8f9fa;
+            padding: 1.5rem;
+            margin: 1rem 0;
+            border-radius: 10px;
+            border-left: 4px solid #667eea;
+            position: relative;
+        }
+
+        .methodology-step::before {
+            content: counter(step-counter);
+            position: absolute;
+            left: -2px;
+            top: -10px;
+            background: #667eea;
+            color: white;
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+        }
+
+        .step-title {
+            font-weight: 600;
+            color: #2c3e50;
+            margin-bottom: 0.5rem;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="container">
+            <h1 class="hero-title">🏍️ Indian Used Bike Price Prediction</h1>
+                        <p class="hero-subtitle">Predicting motorcycle prices in the Indian market using advanced machine learning</p>
+            <div class="hero-stats">
+                <div class="stat-box">
+                    <span class="stat-number">96.3%</span>
+                    <span class="stat-label">Accuracy (R²)</span>
+                </div>
+                <div class="stat-box">
+                    <span class="stat-number">$565</span>
+                    <span class="stat-label">Avg Error (MAE)</span>
+                </div>
+                <div class="stat-box">
+                    <span class="stat-number">5,000</span>
+                    <span class="stat-label">Training Samples</span>
+                </div>
+                <div class="stat-box">
+                    <span class="stat-number">9</span>
+                    <span class="stat-label">ML Models</span>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <main class="container">
+        <section class="section">
+            <h2 class="section-title">
+                <i class="fas fa-chart-line"></i>
+                Project Overview
+            </h2>
+            <p>This project demonstrates a comprehensive machine learning approach to predicting used motorcycle prices. Using advanced feature engineering and ensemble methods, we achieved exceptional accuracy in price estimation across diverse bike categories and brands.</p>
+            
+            <div class="grid">
+                <div class="card">
+                    <h3 class="card-title">🎯 Objective</h3>
+                    <p>Build a robust regression model to predict used bike prices based on various attributes including make, model, year, mileage, engine size, and features.</p>
+                </div>
+                <div class="card">
+                    <h3 class="card-title">📊 Dataset</h3>
+                    <p>Generated realistic synthetic dataset with 5,000 bike listings across 10 brands, 7 categories, and comprehensive feature sets including premium options.</p>
+                </div>
+                <div class="card">
+                    <h3 class="card-title">🔬 Approach</h3>
+                    <p>Comprehensive analysis including EDA, feature engineering, categorical encoding, non-linear modeling, and hyperparameter optimization.</p>
+                </div>
+            </div>
+        </section>
+
+        <section class="section">
+            <h2 class="section-title">
+                <i class="fas fa-robot"></i>
+                Model Performance
+            </h2>
+            <p>Compared 9 different machine learning algorithms to find the optimal solution for bike price prediction.</p>
+            
+            <div class="model-results">
+                <h3 style="margin-bottom: 1rem; color: #2c3e50;">Model Comparison Results</h3>
+                <div class="model-grid">
+                    <div class="model-card best-model">
+                        <div class="model-name">🏆 XGBoost (Best)</div>
+                        <div class="model-score">96.30%</div>
+                        <div style="font-size: 0.9rem; margin-top: 0.5rem;">MAE: $565 | RMSE: $1,384</div>
+                    </div>
+                    <div class="model-card">
+                        <div class="model-name">LightGBM</div>
+                        <div class="model-score">96.23%</div>
+                        <div style="font-size: 0.9rem; margin-top: 0.5rem;">MAE: $574</div>
+                    </div>
+                    <div class="model-card">
+                        <div class="model-name">Random Forest</div>
+                        <div class="model-score">95.22%</div>
+                        <div style="font-size: 0.9rem; margin-top: 0.5rem;">MAE: $618</div>
+                    </div>
+                    <div class="model-card">
+                        <div class="model-name">Gradient Boosting</div>
+                        <div class="model-score">94.20%</div>
+                        <div style="font-size: 0.9rem; margin-top: 0.5rem;">MAE: $819</div>
+                    </div>
+                    <div class="model-card">
+                        <div class="model-name">Lasso Regression</div>
+                        <div class="model-score">56.98%</div>
+                        <div style="font-size: 0.9rem; margin-top: 0.5rem;">MAE: $2,962</div>
+                    </div>
+                    <div class="model-card">
+                        <div class="model-name">Linear Regression</div>
+                        <div class="model-score">56.97%</div>
+                        <div style="font-size: 0.9rem; margin-top: 0.5rem;">MAE: $2,964</div>
+                    </div>
+                </div>
+            </div>
+
+            <div style="margin-top: 2rem;">
+                <h4 style="color: #2c3e50;">Key Performance Insights:</h4>
+                <ul class="insights-list">
+                    <li>Tree-based models (XGBoost, LightGBM, Random Forest) significantly outperformed linear models</li>
+                    <li>XGBoost achieved the best balance of accuracy and generalization</li>
+                    <li>Mean Absolute Percentage Error of only 16.6% across all price ranges</li>
+                    <li>Excellent performance on both low-end and high-end motorcycle valuations</li>
+                </ul>
+            </div>
+        </section>
+
+        <section class="section">
+            <h2 class="section-title">
+                <i class="fas fa-cogs"></i>
+                Feature Engineering & Analysis
+            </h2>
+            
+            <div class="grid">
+                <div class="card">
+                    <h3 class="card-title">🔧 Engineered Features</h3>
+                    <div class="feature-list">
+                        <div class="feature-item">Age (2024 - Year)</div>
+                        <div class="feature-item">Mileage per Year</div>
+                        <div class="feature-item">Engine Categories</div>
+                        <div class="feature-item">Premium Brand Indicator</div>
+                        <div class="feature-item">Condition Categories</div>
+                        <div class="feature-item">Total Features Count</div>
+                    </div>
+                </div>
+                
+                <div class="card">
+                    <h3 class="card-title">📈 Top Price Predictors</h3>
+                    <div style="margin-top: 1rem;">
+                        <div style="margin-bottom: 1rem;">
+                            <strong>1. Premium Brand Status</strong>
+                            <div class="accuracy-bar">
+                                <div class="accuracy-fill" style="width: 28.4%;"></div>
+                            </div>
+                            <small>28.4% importance</small>
+                        </div>
+                        <div style="margin-bottom: 1rem;">
+                            <strong>2. Harley-Davidson Brand</strong>
+                            <div class="accuracy-bar">
+                                <div class="accuracy-fill" style="width: 20.2%;"></div>
+                            </div>
+                            <small>20.2% importance</small>
+                        </div>
+                        <div style="margin-bottom: 1rem;">
+                            <strong>3. Scooter Category</strong>
+                            <div class="accuracy-bar">
+                                <div class="accuracy-fill" style="width: 14.3%;"></div>
+                            </div>
+                            <small>14.3% importance</small>
+                        </div>
+                        <div style="margin-bottom: 1rem;">
+                            <strong>4. Year/Age</strong>
+                            <div class="accuracy-bar">
+                                <div class="accuracy-fill" style="width: 7.7%;"></div>
+                            </div>
+                            <small>7.7% importance</small>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="section">
+            <h2 class="section-title">
+                <i class="fas fa-calculator"></i>
+                Price Prediction Examples
+            </h2>
+            
+            <div class="prediction-demo">
+                <h3 class="demo-title">🔮 Model Predictions</h3>
+                <div class="demo-examples">
+                    <div class="demo-card">
+                        <div class="demo-bike">2020 Honda Sport</div>
+                        <div class="demo-specs">
+                            📏 600cc Engine<br>
+                            🛣️ 15,000 miles<br>
+                            ⭐ 8/10 Condition<br>
+                            🔧 ABS, Fuel Injection, Digital Display
+                        </div>
+                        <div class="demo-price">💰 $2,392</div>
+                    </div>
+                    
+                    <div class="demo-card">
+                        <div class="demo-bike">2018 Harley-Davidson Cruiser</div>
+                        <div class="demo-specs">
+                            📏 1,200cc Engine<br>
+                            🛣️ 25,000 miles<br>
+                            ⭐ 7/10 Condition<br>
+                            🔧 ABS, Fuel Injection
+                        </div>
+                        <div class="demo-price">💰 $12,436</div>
+                    </div>
+                    
+                    <div class="demo-card">
+                        <div class="demo-bike">2022 Ducati Sport</div>
+                        <div class="demo-specs">
+                            📏 1,000cc Engine<br>
+                            🛣️ 5,000 miles<br>
+                            ⭐ 9/10 Condition<br>
+                            🔧 All Premium Features
+                        </div>
+                        <div class="demo-price">💰 $20,862</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="section">
+            <h2 class="section-title">
+                <i class="fas fa-microscope"></i>
+                Technical Methodology
+            </h2>
+            
+            <div class="methodology-steps">
+                <div class="methodology-step">
+                    <div class="step-title">Data Generation & Collection</div>
+                    <p>Created realistic synthetic dataset with 5,000 bike listings including complex price relationships, brand premiums, and market variations.</p>
+                </div>
+                
+                <div class="methodology-step">
+                    <div class="step-title">Exploratory Data Analysis</div>
+                    <p>Comprehensive statistical analysis, correlation studies, and visualization of price patterns across brands, categories, and features.</p>
+                </div>
+                
+                <div class="methodology-step">
+                    <div class="step-title">Feature Engineering</div>
+                    <p>Created meaningful derived features including bike age, usage intensity, categorical binning, and premium brand indicators.</p>
+                </div>
+                
+                <div class="methodology-step">
+                    <div class="step-title">Categorical Encoding</div>
+                    <p>Applied one-hot encoding for brand, category, and location features while handling high cardinality and avoiding overfitting.</p>
+                </div>
+                
+                <div class="methodology-step">
+                    <div class="step-title">Model Training & Comparison</div>
+                    <p>Evaluated 9 different algorithms including linear models, ensemble methods, and gradient boosting with cross-validation.</p>
+                </div>
+                
+                <div class="methodology-step">
+                    <div class="step-title">Hyperparameter Optimization</div>
+                    <p>Grid search optimization for top-performing models to maximize predictive accuracy and generalization.</p>
+                </div>
+                
+                <div class="methodology-step">
+                    <div class="step-title">Model Validation & Interpretation</div>
+                    <p>Comprehensive error analysis, residual diagnostics, and feature importance analysis for model explainability.</p>
+                </div>
+            </div>
+        </section>
+
+        <section class="section">
+            <h2 class="section-title">
+                <i class="fas fa-lightbulb"></i>
+                Key Insights & Findings
+            </h2>
+            
+            <div class="grid">
+                <div class="card">
+                    <h3 class="card-title">🏷️ Brand Impact</h3>
+                    <p>Premium brands (Ducati, BMW, Harley-Davidson, Triumph) command significantly higher prices. Harley-Davidson shows the strongest individual brand effect in the model.</p>
+                </div>
+                
+                <div class="card">
+                    <h3 class="card-title">📅 Age vs. Depreciation</h3>
+                    <p>Non-linear depreciation curve with steeper drops in the first 5 years. The model captures complex age-related value retention patterns.</p>
+                </div>
+                
+                <div class="card">
+                    <h3 class="card-title">🏍️ Category Differences</h3>
+                    <p>Touring and Sport bikes maintain higher values, while Scooters show different pricing dynamics entirely separate from traditional motorcycles.</p>
+                </div>
+                
+                <div class="card">
+                    <h3 class="card-title">📍 Geographic Variation</h3>
+                    <p>Location-based pricing differences captured, with California and New York markets showing premium pricing compared to other regions.</p>
+                </div>
+                
+                <div class="card">
+                    <h3 class="card-title">⚙️ Feature Value</h3>
+                    <p>Modern features (ABS, fuel injection, digital displays, LED lights) add measurable value, with cumulative effects properly modeled.</p>
+                </div>
+                
+                <div class="card">
+                    <h3 class="card-title">🔄 Non-linear Relationships</h3>
+                    <p>Tree-based models excel at capturing complex interactions between mileage, age, condition, and brand that linear models miss.</p>
+                </div>
+            </div>
+        </section>
+
+        <section class="section">
+            <h2 class="section-title">
+                <i class="fas fa-code"></i>
+                Technology Stack
+            </h2>
+            
+            <div class="tech-stack">
+                <div class="tech-item">🐍 Python</div>
+                <div class="tech-item">🐼 Pandas</div>
+                <div class="tech-item">🔢 NumPy</div>
+                <div class="tech-item">🤖 Scikit-learn</div>
+                <div class="tech-item">🚀 XGBoost</div>
+                <div class="tech-item">⚡ LightGBM</div>
+                <div class="tech-item">📊 Matplotlib</div>
+                <div class="tech-item">🎨 Seaborn</div>
+                <div class="tech-item">📈 Plotly</div>
+                <div class="tech-item">📓 Jupyter</div>
+            </div>
+            
+            <div style="margin-top: 2rem;">
+                <h4 style="color: #2c3e50; margin-bottom: 1rem;">Sample Code - Price Prediction Function:</h4>
+                <div class="code-snippet">
+def predict_bike_price(brand, category, year, engine_size, mileage, condition,
+                      has_abs=False, fuel_injection=False, location='California'):
+    """Predict bike price using trained XGBoost model"""
+    
+    # Feature engineering
+    input_data = pd.DataFrame({
+        'brand': [brand], 'category': [category], 'year': [year],
+        'engine_size': [engine_size], 'mileage': [mileage],
+        'condition': [condition], 'location': [location]
+    })
+    
+    # Add derived features
+    input_data['age'] = 2024 - input_data['year']
+    input_data['mileage_per_year'] = input_data['mileage'] / (input_data['age'] + 1)
+    input_data['is_premium_brand'] = input_data['brand'].isin(['Ducati', 'BMW', 'Harley-Davidson'])
+    
+    # Preprocess and predict
+    X_processed = preprocessor.transform(input_data[feature_columns])
+    prediction = best_model.predict(X_processed)[0]
+    
+    return prediction
+                </div>
+            </div>
+        </section>
+
+        <section class="section">
+            <h2 class="section-title">
+                <i class="fas fa-trophy"></i>
+                Project Achievements
+            </h2>
+            
+            <ul class="insights-list">
+                <li>Achieved <strong>96.3% accuracy (R²)</strong> on test data with XGBoost model</li>
+                <li>Mean Absolute Error of only <strong>$565</strong> across diverse price ranges</li>
+                <li>Comprehensive handling of <strong>categorical features</strong> with proper encoding</li>
+                <li>Effective capture of <strong>non-linear relationships</strong> in pricing</li>
+                <li>Advanced <strong>feature engineering</strong> significantly improved performance</li>
+                <li>Robust <strong>hyperparameter optimization</strong> for production readiness</li>
+                <li>Thorough <strong>model interpretation</strong> and explainability analysis</li>
+                <li>Complete <strong>end-to-end ML pipeline</strong> from data generation to deployment</li>
+            </ul>
+        </section>
+    </main>
+
+    <footer class="footer">
+        <div class="container">
+            <p>&copy; 2025 Used Bike Price Prediction Project | Advanced Machine Learning Portfolio</p>
+            <a href="https://github.com/Samson-lgs/Estimating-Used-Bike-Prices" class="github-link" target="_blank">
+                <i class="fab fa-github"></i>
+                View on GitHub
+            </a>
+        </div>
+    </footer>
+
+    <script>
+        // Animate accuracy bars on scroll
+        function animateAccuracyBars() {
+            const bars = document.querySelectorAll('.accuracy-fill');
+            bars.forEach(bar => {
+                const rect = bar.getBoundingClientRect();
+                if (rect.top < window.innerHeight && rect.bottom > 0) {
+                    bar.style.width = bar.style.width || '0%';
+                }
+            });
+        }
+
+        window.addEventListener('scroll', animateAccuracyBars);
+        window.addEventListener('load', animateAccuracyBars);
+
+        // Add smooth scrolling for better UX
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                document.querySelector(this.getAttribute('href')).scrollIntoView({
+                    behavior: 'smooth'
+                });
+            });
+        });
+    </script>
+</body>
+</html>
